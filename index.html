@@ -188,6 +188,10 @@ main{position:relative;z-index:3}
 .follow h3{font-size:22px;margin:0 0 4px}
 .soc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .soc .btn{font-size:16px;min-height:48px;padding:8px 6px}
+
+.sub a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.fine a{color:var(--rust);font-weight:800}
+footer a{color:var(--gold);font-weight:800}
 </style>
 </head>
 <body>
@@ -196,7 +200,7 @@ main{position:relative;z-index:3}
   <div id="hStart">
    <div class="brand slim"><img class="av" src="img/logo.jpg" width="40" height="40" alt=""><b>Wrong Again Biscuit</b></div>
    <h1>What does your pet <span class="hl">really</span> think of you?</h1>
-   <p class="sub">10 questions <i>·</i> 2 minutes <i>·</i> free <i>·</i> real science</p>
+   <p class="sub">10 questions <i>·</i> 2 minutes <i>·</i> free <i>·</i> <a href="privacy.html#sources">real science</a></p>
    <div class="stage">
     <div class="talk">
      <p class="bub b"><em>Biscuit</em>It's the snacks. Obviously.</p>
@@ -272,7 +276,7 @@ main{position:relative;z-index:3}
    </div>
    <button class="btn full" id="send" type="submit">Show my reading</button>
   </form>
-  <p class="fine">You'll get your reading by email, then one short pet mystery a week. We use your email only for that, and we never sell it. Unsubscribe anytime. No spam. Mochi would judge us.</p>
+  <p class="fine">You'll get your reading by email, then one short pet mystery a week. We use your email only for that, and we never sell it. Unsubscribe anytime. No spam. Mochi would judge us. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
  </section>
 
  <section class="panel" id="result" hidden>
@@ -285,7 +289,7 @@ main{position:relative;z-index:3}
 
   <div class="share">
    <h3>Your story card</h3>
-   <p>Post it and tag @wrongagainbiscuit. Mochi checks every one.</p>
+   <p>Post it and tag @wrongagainbiscuit.</p>
    <img id="cardImg" alt="Your pet's bond style card">
    <div class="row" style="margin-top:8px">
     <button class="btn" id="shareBtn" type="button">Share my card</button>
@@ -317,6 +321,7 @@ main{position:relative;z-index:3}
  <h3>Wrong again, Biscuit.</h3>
  <p>New shorts every few days on TikTok, Instagram and YouTube: @wrongagainbiscuit</p>
  <p style="margin-top:6px;font-size:13px;opacity:.8">For fun and based on published research. Not veterinary, medical or training advice. Worried about your pet's health? Ask your vet.</p>
+ <p style="margin-top:8px;font-size:14px"><a href="privacy.html">Privacy and sources</a></p>
 </footer>
 
 <script src="quiz.js"></script>
