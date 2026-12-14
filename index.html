@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does your pet really think of you?</title>
+<meta name="description" content="A free 2-minute quiz that reads your dog's or cat's affection signs, based on 8 real behavior studies. No bad scores, just your pet's bond style.">
+<meta property="og:title" content="What does your pet really think of you?">
+<meta property="og:description" content="10 quick questions. Real behavior science. Find your dog's or cat's bond style.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light;--org:#E8891F;--rust:#C9561A;--mus:#E3A33C;--gold:#F7C673;--cream:#FFF3DF;--ink:#3A2418;--grey:#6A5A5C;--card:#FFFBF3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Nunito,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.chip,.lvl,.pet{font-family:Fredoka,Nunito,sans-serif;font-weight:700}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0 0 12px}
+h2{font-size:clamp(25px,6vw,34px);line-height:1.12;margin:0 0 10px}
+p{margin:0 0 12px}
+header{background:repeating-conic-gradient(from 0deg at 88% 30%,rgba(255,243,223,.13) 0 9deg,transparent 9deg 18deg),var(--org);padding:14px 16px 58px;border-bottom-left-radius:50% 28px;border-bottom-right-radius:50% 28px}
+header.hslim{padding-bottom:50px}
+.wrap{max-width:640px;margin:0 auto}
+main{padding:0 16px 40px;margin-top:-40px}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:22px;box-shadow:0 6px 0 var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.brand b{font:700 14px Fredoka,sans-serif;background:var(--ink);color:var(--gold);padding:4px 12px;border-radius:99px;white-space:nowrap}
+header h1{color:var(--cream);font-size:clamp(31px,8.4vw,50px);line-height:1.08;letter-spacing:.2px;text-shadow:2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0px 2px 0 var(--ink),0px -2px 0 var(--ink),2px 0px 0 var(--ink),-2px 0px 0 var(--ink),0 6px 0 var(--ink);margin:0 0 16px}
+header h1 .hl{color:var(--gold)}
+.duo{display:block}
+.hero{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:4px solid var(--ink);border-radius:22px;background:var(--gold);box-shadow:0 5px 0 var(--ink);margin:0 0 14px}
+.pic{width:118px;height:118px;border-radius:24px;border:4px solid var(--ink);object-fit:cover;background:var(--gold);transform:rotate(-4deg);box-shadow:0 5px 0 var(--ink)}
+.talk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bub{font:700 15px/1.3 Nunito,sans-serif;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:9px 12px 10px;margin:0;position:relative;box-shadow:0 4px 0 var(--ink)}
+.bub em{display:block;font:700 16px/1.2 Fredoka,sans-serif;font-style:normal;margin-bottom:3px}
+.bub.b em{color:var(--rust)}
+.bub.m em{color:var(--grey)}
+.bub::before{content:"";position:absolute;top:-13px;width:18px;height:18px;background:var(--cream);border-top:3px solid var(--ink);border-left:3px solid var(--ink);transform:rotate(45deg);border-radius:4px 0 0 0}
+.bub.b::before{left:28px}
+.bub.m::before{right:28px}
+.slim{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);object-fit:cover;background:var(--gold);flex:none}
+.brand.slim b{margin-inline-end:auto}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center}
+.rhead .pic{width:92px;height:92px;border-radius:20px;transform:rotate(4deg)}
+.rhead h1{margin:4px 0 10px;font-size:clamp(30px,8vw,46px)}
+.rhead .tag{background:var(--cream);color:var(--ink);border:2px solid var(--ink);margin:0}
+.rbox{background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:12px 16px;margin:14px 0 0;box-shadow:0 4px 0 var(--ink)}
+.rbox small{display:block;font:800 13px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--rust);margin-bottom:2px}
+.hgo{display:flex;justify-content:center;margin:14px 0 0}
+.hgo .btn{font-size:17px;min-height:46px;padding:8px 18px;background:var(--ink);color:var(--gold);box-shadow:0 3px 0 rgba(58,36,24,.45)}
+.rthinks{font:700 clamp(19px,4.8vw,23px)/1.3 Fredoka,sans-serif;color:var(--ink);margin:0}
+@media(max-width:400px){.rhead{grid-template-columns:minmax(0,1fr) 76px}.rhead .pic{width:76px;height:76px}}
+.trust span{font:800 14px Nunito,sans-serif;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:3px 12px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
+.pet{font-size:24px;padding:18px 12px;border:3px solid var(--ink);border-radius:18px;background:var(--rust);color:var(--cream);cursor:pointer;min-height:72px;box-shadow:0 4px 0 var(--ink)}
+.pet:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pet small{display:block;font:700 14px Nunito,sans-serif;opacity:.9}
+label{display:block;font-weight:800;margin-bottom:6px}
+.field{margin-bottom:14px}
+input{width:100%;font:16px Nunito,sans-serif;padding:14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:20px;min-height:54px;padding:12px 24px;border:3px solid var(--ink);border-radius:16px;background:var(--rust);color:var(--cream);cursor:pointer;text-decoration:none;box-shadow:0 4px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%;margin-top:6px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.bar{height:14px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:0 0 6px}
+.bar i{display:block;height:100%;background:var(--mus);transition:width .3s}
+.count{font-weight:800;font-size:14px;margin-bottom:14px}
+.q{font:700 clamp(22px,5.5vw,28px)/1.2 Fredoka,sans-serif;margin:14px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:800 17px/1.3 Nunito,sans-serif;padding:14px 12px;min-height:58px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer}
+.opt:hover{background:#FFF7E6}
+.opt.on{background:var(--mus)}
+.nav{display:flex;justify-content:space-between;margin-top:16px}
+.link{background:none;border:0;font:800 16px Nunito,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.tag{display:inline-block;font:700 15px Fredoka,sans-serif;background:var(--ink);color:var(--gold);padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.lvl{display:inline-block;font-size:18px;background:var(--gold);border:2px solid var(--ink);padding:4px 14px;border-radius:99px;margin:0 0 12px}
+.thinks{font-size:19px;font-weight:800}
+.style{font-style:italic}
+.say{border:2px solid var(--ink);border-radius:18px;padding:14px 16px;margin:14px 0 0}
+.say.b{background:var(--mus)}
+.say.m{background:var(--grey);color:var(--cream)}
+.chip{display:inline-block;font-size:15px;padding:2px 10px;border-radius:99px;margin-bottom:6px;background:var(--ink);color:var(--cream)}
+.say.m .chip{background:var(--cream);color:var(--ink)}
+.say p{margin:0}
+.src{font-size:13px;opacity:.9;margin-top:6px!important}
+.tip{margin-top:14px;padding:14px 16px;border:2px dashed var(--ink);border-radius:18px;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.row .btn{flex:1 1 200px}
+.fine{font-size:14px;margin-top:14px;text-align:center}
+.err{color:var(--rust);font-weight:800;font-size:15px;margin:4px 0 0}
+.locked{position:relative;border:2px solid var(--ink);border-radius:18px;background:#fff;padding:16px;margin:4px 0 16px;overflow:hidden}
+.locked .blur{filter:blur(7px);user-select:none;pointer-events:none}
+.locked .blur b{font:700 26px Fredoka,sans-serif;display:block}
+.lockmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 18px Fredoka,sans-serif;background:rgba(255,251,243,.35)}
+.lockmsg span{background:var(--ink);color:var(--gold);padding:6px 14px;border-radius:99px}
+.gets{list-style:none;padding:0;margin:0 0 16px}
+.gets li{padding-left:28px;position:relative;margin-bottom:6px;font-weight:700}
+.gets li:before{content:"";position:absolute;left:4px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--mus);border:2px solid var(--ink)}
+.share{margin-top:20px;padding:16px;border:3px solid var(--ink);border-radius:20px;background:var(--gold)}
+.share h3{font-size:22px;margin:0 0 6px}
+.share img{display:block;width:min(240px,70%);margin:12px auto;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.next{margin-top:18px;padding:16px;border:2px solid var(--ink);border-radius:18px;background:#fff}
+.next h3{font-size:20px;margin:0 0 4px}
+footer{background:var(--ink);color:var(--cream);text-align:center;padding:28px 16px}
+footer h3{color:var(--gold);font-size:24px;margin:0 0 4px}
+footer p{margin:0;font-size:15px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+ <div class="wrap">
+  <div id="hStart">
+   <div class="brand"><b>Wrong Again Biscuit</b></div>
+   <h1>What does your pet <span class="hl">really</span> think of you?</h1>
+   <div class="duo">
+    <img class="hero" id="heroImg" src="img/hero.jpg" width="1200" height="800" alt="Biscuit, an orange cartoon dog in a cap, holding an empty food bowl out to you while Mochi, a grey cat in round glasses, writes in her notebook under three little hearts">
+    <div class="talk">
+     <p class="bub b"><em>Biscuit</em>It's the snacks. Obviously.</p>
+     <p class="bub m"><em>Mochi</em>Wrong again. Let's read the real signs.</p>
+    </div>
+   </div>
+  </div>
+  <div id="hSlim" hidden>
+   <div class="brand slim"><img class="av" src="img/logo.jpg" width="40" height="40" alt=""><b>Wrong Again Biscuit</b></div>
+  </div>
+  <div id="hResult" hidden>
+   <div class="brand"><b>Wrong Again Biscuit</b></div>
+   <div class="rhead">
+    <div>
+     <span class="tag" id="rtag"></span>
+     <h1 id="rtitle"></h1>
+     <span class="lvl" id="rlvl"></span>
+    </div>
+    <img class="pic" src="img/logo.jpg" width="92" height="92" alt="Biscuit and Mochi">
+   </div>
+   <div class="rbox"><small id="rthinksLab"></small><p class="rthinks" id="rthinks"></p></div>
+   <div class="hgo"><button class="btn" id="toCard" type="button">Get my story card</button></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="panel" id="start">
+  <div class="field">
+   <label for="pname">Your pet's name (optional)</label>
+   <input id="pname" maxlength="24" autocomplete="off" placeholder="Like Biscuit, or Mochi">
+  </div>
+  <h2>Who are we reading today?</h2>
+  <div class="pick" role="group" aria-label="Pick your pet and start">
+   <button class="pet" type="button" data-pet="dog">My dog<small>Start the quiz</small></button>
+   <button class="pet" type="button" data-pet="cat">My cat<small>Start the quiz</small></button>
+  </div>
+  <p class="fine">Biscuit will guess wrong. Mochi will explain what's really going on.</p>
+ </section>
+
+ <section class="panel" id="quiz" hidden>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="count" id="count"></div>
+  <div class="say" id="quip" hidden><span class="chip" id="quipWho"></span><p id="quipText"></p></div>
+  <p class="q" id="qtext"></p>
+  <div class="opts" id="opts"></div>
+  <div class="nav"><button class="link" id="back" type="button">Back</button></div>
+ </section>
+
+ <section class="panel" id="gate" hidden>
+  <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+  <h2 id="gtitle"></h2>
+  <div class="locked" aria-hidden="true">
+   <div class="blur"><span class="tag" id="gtag"></span><b id="gtype"></b><p>Bond level, what your pet thinks of you, Biscuit's theory and Mochi's real answer.</p></div>
+   <div class="lockmsg"><span>Unlocks below</span></div>
+  </div>
+  <ul class="gets">
+   <li>Your pet's bond style and bond level</li>
+   <li>Mochi's science answer, with the study behind it</li>
+   <li>A story card to share</li>
+  </ul>
+  <form id="gform" novalidate>
+   <div class="field">
+    <label for="email">Where should Mochi send it?</label>
+    <input id="email" name="email_address" type="email" required autocomplete="email" inputmode="email" placeholder="you@email.com">
+    <p class="err" id="eerr" hidden>Please enter a real email so Mochi can send it.</p>
+   </div>
+   <div class="field">
+    <label for="fname">Your first name (optional)</label>
+    <input id="fname" name="first_name" maxlength="40" autocomplete="given-name">
+   </div>
+   <button class="btn full" id="send" type="submit">Show my reading</button>
+  </form>
+  <p class="fine">You'll get your reading by email, then one short pet mystery a week. We use your email only for that, and we never sell it. Unsubscribe anytime. No spam. Mochi would judge us.</p>
+ </section>
+
+ <section class="panel" id="result" hidden>
+  <p id="rnote" style="font-weight:700"></p>
+  <p class="style">Every pet shows affection differently. Yours just has a style.</p>
+  <div class="say b"><span class="chip">Biscuit's theory</span><p id="rbis"></p></div>
+  <div class="say m"><span class="chip">Mochi</span><p id="rmoc"></p><p class="src" id="rsrc"></p></div>
+  <div class="tip"><strong>Try this:</strong> <span id="rtip"></span></div>
+  <p class="fine" id="rsent"></p>
+
+  <div class="share">
+   <h3>Your story card</h3>
+   <p>Post it and tag @wrongagainbiscuit. Mochi checks every one.</p>
+   <img id="cardImg" alt="Your pet's bond style card">
+   <div class="row" style="margin-top:8px">
+    <button class="btn" id="shareBtn" type="button">Share my card</button>
+    <button class="btn alt" id="copy" type="button">Copy my result</button>
+   </div>
+   <p class="fine" id="copied" aria-live="polite"></p>
+  </div>
+
+  <div class="next">
+   <h3>Got another pet?</h3>
+   <p>Read them too. No email needed this time.</p>
+   <button class="btn alt full" id="again" type="button">Read another pet</button>
+  </div>
+  <p class="fine">For fun, based on real behavior research. Not medical or training advice.</p>
+ </section>
+</main>
+
+<footer>
+ <h3>Wrong again, Biscuit.</h3>
+ <p>New shorts every few days on TikTok, Instagram and YouTube: @wrongagainbiscuit</p>
+ <p style="margin-top:6px;font-size:13px;opacity:.8">For fun and based on published research. Not veterinary, medical or training advice. Worried about your pet's health? Ask your vet.</p>
+</footer>
+
+<script src="quiz.js"></script>
+</body>
+</html>
