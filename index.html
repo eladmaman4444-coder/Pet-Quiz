@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .row .btn{flex:1 1 200px}
 .fine{font-size:14px;margin-top:14px;text-align:center}
 .err{color:var(--rust);font-weight:800;font-size:15px;margin:4px 0 0}
-.locked{position:relative;border:2px solid var(--ink);border-radius:18px;background:#fff;padding:16px;margin:4px 0 16px;overflow:hidden}
+.locked{position:relative;border:2px solid var(--ink);border-radius:18px;background:#fff;padding:10px 14px;margin:4px 0 12px;overflow:hidden}
 .locked .blur{filter:blur(7px);user-select:none;pointer-events:none}
 .locked .blur b{font:700 26px Fredoka,sans-serif;display:block}
 .lockmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 18px Fredoka,sans-serif;background:rgba(255,251,243,.35)}
@@ -177,6 +177,17 @@ main{position:relative;z-index:3}
  #hStart>.brand{grid-area:brand}#hStart>h1{grid-area:h1;align-self:end;margin-top:40px}#hStart>.sub{grid-area:sub;margin-bottom:56px}
  #hStart>.stage{grid-area:stage;width:400px;align-self:end}
 }
+
+.reveal{background:var(--gold);border:3px solid var(--ink);border-radius:20px;padding:14px 16px;margin:6px 0 12px;box-shadow:0 4px 0 var(--ink);text-align:center;animation:pop .45s ease-out}
+.reveal .tag{margin-bottom:6px}
+.reveal b{display:block;font:700 clamp(28px,7.5vw,38px)/1.1 Fredoka,sans-serif}
+@keyframes pop{0%{transform:scale(.9);opacity:0}70%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none}}
+.locked .blur b{font:700 20px Fredoka,sans-serif;display:block;margin-bottom:4px}
+.follow{margin-top:18px;padding:16px;border:2px solid var(--ink);border-radius:18px;background:var(--cream)}
+.follow h3{font-size:22px;margin:0 0 4px}
+.soc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.soc .btn{font-size:16px;min-height:48px;padding:8px 6px}
 </style>
 </head>
 <body>
@@ -239,12 +250,13 @@ main{position:relative;z-index:3}
  <section class="panel" id="gate" hidden>
   <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
   <h2 id="gtitle"></h2>
+  <div class="reveal"><span class="tag" id="gtypeTag"></span><b id="gtype"></b></div>
   <div class="locked" aria-hidden="true">
-   <div class="blur"><span class="tag" id="gtag"></span><b id="gtype"></b><p>Bond level, what your pet thinks of you, Biscuit's theory and Mochi's real answer.</p></div>
-   <div class="lockmsg"><span>Unlocks below</span></div>
+   <div class="blur"><p style="margin:0"><b>What your pet thinks of you</b>Bond level and Mochi's real answer.</p></div>
+   <div class="lockmsg"><span>Unlock the full reading</span></div>
   </div>
   <ul class="gets">
-   <li>Your pet's bond style and bond level</li>
+   <li>What your pet really thinks of you, and your bond level</li>
    <li>Mochi's science answer, with the study behind it</li>
    <li>A story card to share</li>
   </ul>
@@ -260,7 +272,7 @@ main{position:relative;z-index:3}
    </div>
    <button class="btn full" id="send" type="submit">Show my reading</button>
   </form>
-  <p class="fine">You'll get your reading by email, then one short pet mystery a week. We use your email only for that, and we never sell it. Unsubscribe anytime. No spam. Mochi would judge us.</p>
+  <p class="fine">You'll get your reading by email, then one short pet mystery a week, like why your cat knocks things off the table, or why your dog spins before lying down. We use your email only for that, and we never sell it. Unsubscribe anytime. No spam. Mochi would judge us.</p>
  </section>
 
  <section class="panel" id="result" hidden>
@@ -280,6 +292,16 @@ main{position:relative;z-index:3}
     <button class="btn alt" id="copy" type="button">Copy my result</button>
    </div>
    <p class="fine" id="copied" aria-live="polite"></p>
+  </div>
+
+  <div class="follow">
+   <h3>Watch Biscuit be wrong</h3>
+   <p>New 30-second mysteries every few days. Mochi corrects him every time.</p>
+   <div class="soc">
+    <a class="btn alt" data-net="tiktok" href="https://www.tiktok.com/@wrongagainbiscuit" target="_blank" rel="noopener">TikTok</a>
+    <a class="btn alt" data-net="instagram" href="https://www.instagram.com/wrongagainbiscuit/" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn alt" data-net="youtube" href="https://www.youtube.com/@wrongagainbiscuit" target="_blank" rel="noopener">YouTube</a>
+   </div>
   </div>
 
   <div class="next">

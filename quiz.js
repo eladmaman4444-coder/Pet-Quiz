@@ -140,8 +140,8 @@ function finish(){
  $("prog").style.width="100%";compute();track("quiz_complete",{pet,type:res.type.name,source});
  if(captured){showResult(captured,true);return;}
  const n=$("pname").value.trim();
- $("gtitle").textContent=(n?possessive(n):(pet==="dog"?"Your dog's":"Your cat's"))+" reading is ready.";
- $("gtag").textContent=(pet==="dog"?"Your dog's":"Your cat's")+" bond style";
+ $("gtitle").textContent="Mochi has finished reading "+(n||"your "+pet)+".";
+ $("gtypeTag").textContent=(n?possessive(n):(pet==="dog"?"Your dog's":"Your cat's"))+" bond style is";
  $("gtype").textContent=res.type.name;
  show("gate");$("email").focus({preventScroll:true});track("gate_view",{pet,source});
 }
@@ -263,5 +263,6 @@ $("copy").onclick=async()=>{
  catch(_){$("copied").textContent=line;}
 };
 $("toCard").onclick=()=>{track("hero_card_click",{pet});document.querySelector(".share").scrollIntoView({behavior:"smooth",block:"start"});};
+document.querySelectorAll(".soc a").forEach(l=>l.addEventListener("click",()=>track("follow_click",{net:l.dataset.net,pet})));
 $("again").onclick=()=>{pet=null;res=null;cardBlob=null;$("pname").value="";track("again_click",{});show("start");};
 }
