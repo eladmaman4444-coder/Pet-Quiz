@@ -109,7 +109,7 @@ function possessive(n){return /s$/i.test(n)?n+"'":n+"'s";}
 function show(id){["start","quiz","gate","result"].forEach(s=>$(s).hidden=s!==id);
  $("hStart").hidden=id!=="start";$("hSlim").hidden=!(id==="quiz"||id==="gate");$("hResult").hidden=id!=="result";
  $("hdr").className=(id==="quiz"||id==="gate")?"hslim":"";
- window.scrollTo({top:0,behavior:"smooth"});}
+ window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 
 function startQuiz(p){pet=p;ans=new Array(10).fill(null);i=0;track("quiz_start",{pet,source});show("quiz");renderQ();}
 document.querySelectorAll(".pet").forEach(b=>b.onclick=()=>startQuiz(b.dataset.pet));
@@ -120,7 +120,7 @@ function renderQ(){
  const [txt]=Q[pet][i];
  $("qtext").textContent=txt.replace("{P}",petName(true)).replace("{p}",petName(false));
  $("count").textContent=`Question ${i+1} of 10`;
- $("prog").style.width=`${i*10}%`;
+ $("prog").style.width=`${i*10}%`;$("pbar").setAttribute("aria-valuenow",i);
  const q=QUIPS[i];
  if(q){$("quip").hidden=false;$("quip").className="say "+(q[0]==="Biscuit"?"b":"m");$("quipWho").textContent=q[0];$("quipText").textContent=q[1];}else $("quip").hidden=true;
  const box=$("opts");box.innerHTML="";

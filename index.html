@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E8891F">
 <title>What does your pet really think of you?</title>
 <meta name="description" content="A free 2-minute quiz that reads your dog's or cat's affection signs, based on 8 real behavior studies. No bad scores, just your pet's bond style.">
 <meta property="og:title" content="What does your pet really think of you?">
@@ -11,10 +12,11 @@
 <meta property="og:image" content="https://eladmaman4444-coder.github.io/Pet-Quiz/img/hero.jpg">
 <meta property="og:url" content="https://eladmaman4444-coder.github.io/Pet-Quiz/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.jpg">
+<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
 <style>
-:root{color-scheme:light;--org:#E8891F;--rust:#C9561A;--mus:#E3A33C;--gold:#F7C673;--cream:#FFF3DF;--ink:#3A2418;--grey:#6A5A5C;--card:#FFFBF3}
+:root{color-scheme:light;--org:#E8891F;--rust:#B5470F;--mus:#E3A33C;--gold:#F7C673;--cream:#FFF3DF;--ink:#3A2418;--grey:#6A5A5C;--card:#FFFBF3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Nunito,Helvetica,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,.btn,.chip,.lvl,.pet{font-family:Fredoka,Nunito,sans-serif;font-weight:700}
@@ -31,7 +33,7 @@ main{padding:0 16px 40px;margin-top:-40px}
 header h1{color:var(--cream);font-size:clamp(31px,8.4vw,50px);line-height:1.08;letter-spacing:.2px;text-shadow:2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0px 2px 0 var(--ink),0px -2px 0 var(--ink),2px 0px 0 var(--ink),-2px 0px 0 var(--ink),0 6px 0 var(--ink);margin:0 0 16px}
 header h1 .hl{color:var(--gold)}
 .duo{display:block}
-.hero{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:4px solid var(--ink);border-radius:22px;background:var(--gold);box-shadow:0 5px 0 var(--ink);margin:0 0 14px}
+.hero{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%;border:4px solid var(--ink);border-radius:22px;background:var(--gold);box-shadow:0 5px 0 var(--ink);margin:0 0 14px}
 .pic{width:118px;height:118px;border-radius:24px;border:4px solid var(--ink);object-fit:cover;background:var(--gold);transform:rotate(-4deg);box-shadow:0 5px 0 var(--ink)}
 .talk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .bub{font:700 15px/1.3 Nunito,sans-serif;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:9px 12px 10px;margin:0;position:relative;box-shadow:0 4px 0 var(--ink)}
@@ -110,7 +112,35 @@ footer{background:var(--ink);color:var(--cream);text-align:center;padding:28px 1
 footer h3{color:var(--gold);font-size:24px;margin:0 0 4px}
 footer p{margin:0;font-size:15px}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.bar i,.pet,.opt{transition:none!important}}
+.trust{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.trust span{font:800 13px Nunito,sans-serif;background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:2px 10px;color:var(--ink)}
+.pet{transition:transform .12s}
+.pet:hover{transform:translateY(-2px)}
+.pet small{font-size:15px;opacity:1}
+.opt{font-size:18px;min-height:64px;transition:transform .12s,background .12s;box-shadow:0 3px 0 var(--ink)}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.opt.on{background:var(--mus);transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.bar{height:16px}
+.bar i{background:repeating-linear-gradient(45deg,var(--mus) 0 10px,#EFB555 10px 20px)}
+.count{display:flex;justify-content:space-between;align-items:center}
+.share{background:linear-gradient(180deg,var(--gold),#F2B857)}
+.share h3{font-size:24px}
+#shareBtn{font-size:22px;min-height:60px}
+.next .btn{font-size:18px}
+@media(min-width:860px){
+ .wrap{max-width:720px}
+ header{padding-top:26px}
+ .hero{aspect-ratio:16/9}
+ .opts{gap:14px}
+ .panel{padding:30px}
+ .row .btn{flex:1 1 240px}
+}
+.trust{margin-bottom:12px}
+@media(max-width:600px){.hero{aspect-ratio:16/10}.panel{padding:18px}h2{margin-bottom:6px}.pick{margin-top:10px}}
+@media(max-width:380px){.opts{grid-template-columns:1fr}.pick{gap:8px}.pet{font-size:21px}}
+@media(max-height:700px) and (max-width:500px){.hero{aspect-ratio:2/1}}
+
 </style>
 </head>
 <body>
@@ -119,6 +149,7 @@ footer p{margin:0;font-size:15px}
   <div id="hStart">
    <div class="brand"><b>Wrong Again Biscuit</b></div>
    <h1>What does your pet <span class="hl">really</span> think of you?</h1>
+   <div class="trust"><span>10 questions</span><span>2 min</span><span>Free</span><span>Real studies</span></div>
    <div class="duo">
     <img class="hero" id="heroImg" src="img/hero.jpg" width="1200" height="800" alt="Biscuit, an orange cartoon dog in a cap, holding an empty food bowl out to you while Mochi, a grey cat in round glasses, writes in her notebook under three little hearts">
     <div class="talk">
@@ -161,8 +192,8 @@ footer p{margin:0;font-size:15px}
  </section>
 
  <section class="panel" id="quiz" hidden>
-  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
-  <div class="count" id="count"></div>
+  <div class="bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" id="pbar"><i id="prog"></i></div>
+  <div class="count" id="count" aria-live="polite"></div>
   <div class="say" id="quip" hidden><span class="chip" id="quipWho"></span><p id="quipText"></p></div>
   <p class="q" id="qtext"></p>
   <div class="opts" id="opts"></div>
