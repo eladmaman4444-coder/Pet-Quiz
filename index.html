@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://eladmaman4444-coder.github.io/Pet-Quiz/img/hero.jpg">
 <meta property="og:url" content="https://eladmaman4444-coder.github.io/Pet-Quiz/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.jpg">
-<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hosts.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -141,21 +141,57 @@ footer p{margin:0;font-size:15px}
 @media(max-width:380px){.opts{grid-template-columns:1fr}.pick{gap:8px}.pet{font-size:21px}}
 @media(max-height:700px) and (max-width:500px){.hero{aspect-ratio:2/1}}
 
+
+/* hero scene v2: one comic panel, bubbles sit on the picture */
+.sub{font:800 15px/1.35 Nunito,sans-serif;color:var(--ink);margin:-4px 0 14px}
+.sub i{font-style:normal;opacity:.55;margin:0 2px}
+.scene{position:relative;margin:0 0 22px}
+.scene .hero{aspect-ratio:2/1;object-position:50% 18%;margin:0;border-radius:22px}
+.scene .talk{position:absolute;left:10px;right:10px;bottom:-22px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:0}
+.scene .bub{max-width:47%;font:700 14px/1.25 Nunito,sans-serif;padding:7px 11px 8px;border-radius:16px;box-shadow:0 3px 0 var(--ink)}
+.scene .bub em{font-size:14px;margin-bottom:1px}
+.scene .bub.b{transform:rotate(-2deg)}
+.scene .bub.m{transform:rotate(2deg);margin-top:10px}
+.scene .bub::before{top:-11px;width:15px;height:15px}
+.scene .bub.b::before{left:34px}
+.scene .bub.m::before{right:44px}
+header:has(#hStart:not([hidden])){padding-bottom:54px}
+@media(min-width:600px){.scene .hero{aspect-ratio:21/9}.scene .talk{left:18px;right:18px}.scene .bub{font-size:15px;max-width:34%}.scene .bub.b::before{left:auto;right:36px}.scene .bub.m::before{right:auto;left:40px}.sub{font-size:16px}}
+
+/* hero v3: cut-out hosts standing on the header, peeking over the quiz card */
+.stage{position:relative;max-width:460px;margin:0 auto}
+.stage .talk{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:0;position:relative;z-index:2}
+.stage .bub{max-width:52%;font:700 14px/1.25 Nunito,sans-serif;padding:7px 11px 8px;border-radius:16px;box-shadow:0 3px 0 var(--ink)}
+.stage .bub em{font-size:14px;margin-bottom:1px}
+.stage .bub.b{transform:rotate(-2deg)}
+.stage .bub.m{transform:rotate(2deg);margin-top:40px;max-width:46%}
+.stage .bub::before{top:auto;bottom:-11px;width:15px;height:15px;border-top:0;border-left:0;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);border-radius:0 0 4px 0}
+.stage .bub.b::before{left:auto;right:30%}
+.stage .bub.m::before{right:auto;left:38%}
+.hosts{display:block;width:84%;height:auto;margin:-44px auto 0}
+header:has(#hStart:not([hidden])){padding-bottom:0}
+main{position:relative;z-index:3}
+@media(min-width:600px){.stage .bub{font-size:15px}}
+@media(min-width:860px){
+ #hStart:not([hidden]){display:grid;grid-template-columns:1fr 400px;grid-template-areas:"brand brand" "h1 stage" "sub stage";column-gap:24px;align-items:start}
+ #hStart>.brand{grid-area:brand}#hStart>h1{grid-area:h1;align-self:end;margin-top:40px}#hStart>.sub{grid-area:sub;margin-bottom:56px}
+ #hStart>.stage{grid-area:stage;width:400px;align-self:end}
+}
 </style>
 </head>
 <body>
 <header id="hdr">
  <div class="wrap">
   <div id="hStart">
-   <div class="brand"><b>Wrong Again Biscuit</b></div>
+   <div class="brand slim"><img class="av" src="img/logo.jpg" width="40" height="40" alt=""><b>Wrong Again Biscuit</b></div>
    <h1>What does your pet <span class="hl">really</span> think of you?</h1>
-   <div class="trust"><span>10 questions</span><span>2 min</span><span>Free</span><span>Real studies</span></div>
-   <div class="duo">
-    <img class="hero" id="heroImg" src="img/hero.jpg" width="1200" height="800" alt="Biscuit, an orange cartoon dog in a cap, holding an empty food bowl out to you while Mochi, a grey cat in round glasses, writes in her notebook under three little hearts">
+   <p class="sub">10 questions <i>·</i> 2 minutes <i>·</i> free <i>·</i> real science</p>
+   <div class="stage">
     <div class="talk">
      <p class="bub b"><em>Biscuit</em>It's the snacks. Obviously.</p>
      <p class="bub m"><em>Mochi</em>Wrong again. Let's read the real signs.</p>
     </div>
+    <picture><source srcset="img/hosts.webp" type="image/webp"><img class="hosts" id="heroImg" src="img/hosts.png" width="760" height="472" alt="Biscuit, an orange cartoon dog in a cap, holding out an empty food bowl, next to Mochi, a grey cat in round glasses taking notes"></picture>
    </div>
   </div>
   <div id="hSlim" hidden>
@@ -183,7 +219,7 @@ footer p{margin:0;font-size:15px}
    <label for="pname">Your pet's name (optional)</label>
    <input id="pname" maxlength="24" autocomplete="off" placeholder="Like Biscuit, or Mochi">
   </div>
-  <h2>Who are we reading today?</h2>
+  <h2>Who are we reading?</h2>
   <div class="pick" role="group" aria-label="Pick your pet and start">
    <button class="pet" type="button" data-pet="dog">My dog<small>Start the quiz</small></button>
    <button class="pet" type="button" data-pet="cat">My cat<small>Start the quiz</small></button>
